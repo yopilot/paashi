@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>Pookie</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/mali/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/mali/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/mali/700.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+
+  <div id="shadow" aria-hidden="true"></div>
+
+  <div id="girl" data-pos="peek" data-mood="">
+    <div id="drag">
+      <div id="flip">
+        <div id="body">
+          <div id="idle">
+            <img id="sprite" alt="" draggable="false">
+            <div id="hit" data-hit title=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fx" aria-hidden="true"></div>
+
+  <div id="bubble" data-hit role="status" aria-live="polite">
+    <p id="bubble-text"></p>
+    <div id="bubble-actions"></div>
+  </div>
+
+  <nav id="menu" aria-label="Her menu">
+    <button class="arc" data-hit data-open="talk"><i>💌</i><span>Talk</span></button>
+    <button class="arc" data-hit data-open="tasks"><i>⏰</i><span>Tasks</span></button>
+    <button class="arc" data-hit data-open="notes"><i>📝</i><span>Notes</span></button>
+    <button class="arc" data-hit data-open="play"><i>🎀</i><span>Play</span></button>
+    <button class="arc" data-hit data-open="settings"><i>⚙️</i><span>Settings</span></button>
+    <button class="arc" data-hit data-action="tuck"><i>🌙</i><span>Hide</span></button>
+  </nav>
+
+  <section id="panel" data-hit hidden aria-label="Panel">
+    <header class="tabs" role="tablist">
+      <button role="tab" data-tab="talk">Talk</button>
+      <button role="tab" data-tab="tasks">Tasks</button>
+      <button role="tab" data-tab="notes">Notes</button>
+      <button role="tab" data-tab="play">Play</button>
+      <button role="tab" data-tab="settings" aria-label="Settings">Setup</button>
+      <button class="close" data-action="close" aria-label="Close panel">✕</button>
+    </header>
+
+    <!-- TALK -->
+    <div class="view" data-view="talk">
+      <ol id="chat-log" aria-live="polite"></ol>
+      <div class="chips" id="chat-chips">
+        <button data-say="I love you">I love you</button>
+        <button data-say="I miss you">I miss you</button>
+        <button data-say="Remind me to drink water in 30 minutes">Remind me in 30 min…</button>
+        <button data-say="Tell me a joke">Tell me a joke</button>
+        <button data-say="Sorry 🥺">Sorry 🥺</button>
+      </div>
+      <form id="chat-form" class="row">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="Say something to her…" aria-label="Message">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+      <p class="hint">Try “remind me to call mom at 6pm”, “note: wifi is cutie123”, or “what are my tasks?”</p>
+    </div>
+
+    <!-- TASKS -->
+    <div class="view" data-view="tasks">
+      <form id="task-form">
+        <input id="task-text" type="text" autocomplete="off" placeholder="Remind me to…" aria-label="Task">
+        <div class="row">
+          <select id="task-when" aria-label="When">
+            <option value="none">No time</option>
+            <option value="15">In 15 minutes</option>
+            <option value="30">In 30 minutes</option>
+            <option value="60">In 1 hour</option>
+            <option value="120">In 2 hours</option>
+            <option value="tonight">Tonight, 9 PM</option>
+            <option value="tomorrow">Tomorrow, 9 AM</option>
+            <option value="pick">Pick a time…</option>
+          </select>
+          <input id="task-at" type="datetime-local" aria-label="Pick a time" hidden>
+          <button class="btn primary" type="submit">Add</button>
+        </div>
+      </form>
+      <ul id="task-list" class="list"></ul>
+      <details id="done-wrap">
+        <summary>Done <span id="done-count"></span></summary>
+        <ul id="done-list" class="list done"></ul>
+        <button class="btn ghost small" id="clear-done" type="button">Clear done tasks</button>
+      </details>
+    </div>
+
+    <!-- NOTES -->
+    <div class="view" data-view="notes">
+      <button class="btn primary" id="note-new" type="button">New note</button>
+      <div id="note-list"></div>
+    </div>
+
+    <!-- PLAY -->
+    <div class="view" data-view="play">
+      <div class="meter">
+        <div class="meter-top">
+          <span id="mood-text">Happy</span>
+          <span id="love-num">60%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-label="Her love meter" aria-valuemin="0" aria-valuemax="100"><div id="love-bar"></div></div>
+      </div>
+      <div class="grid">
+        <button data-play="hug"><i>🤗</i>Hug</button>
+        <button data-play="kiss"><i>💋</i>Kiss</button>
+        <button data-play="compliment"><i>🌸</i>Compliment</button>
+        <button data-play="chocolate"><i>🍫</i>Chocolate</button>
+        <button data-play="tease"><i>😜</i>Tease her</button>
+        <button data-play="sorry"><i>🥺</i>Say sorry</button>
+        <button data-play="rps"><i>✊</i>Rock paper scissors</button>
+        <button data-play="dance"><i>💃</i>Dance</button>
+        <button data-play="outfit"><i>👗</i>New outfit</button>
+        <button data-play="surprise"><i>🎲</i>Surprise me</button>
+      </div>
+      <ul class="stats" id="stats"></ul>
+      <p class="hint">Poke her, rub her head for pats, double-click for a hug, or drag her around. Too many pokes and she gets mad.</p>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="view" data-view="settings">
+      <fieldset>
+        <legend>Her</legend>
+        <label class="field">Her name <input type="text" data-setting="herName" maxlength="24"></label>
+        <label class="field">What she calls you <input type="text" data-setting="petNames" placeholder="babe, baby, cutie"></label>
+        <label class="field">Outfit
+          <select data-setting="outfit">
+            <option value="mix">Surprise me each time</option>
+            <option value="casual">Lavender jacket</option>
+            <option value="cozy">Cozy sweater</option>
+            <option value="festive">Festive</option>
+          </select>
+        </label>
+        <label class="field">Language
+          <select data-setting="flavour">
+            <option value="english">English</option>
+            <option value="hinglish">Hinglish mix</option>
+          </select>
+        </label>
+        <label class="field">Size <output data-out="size"></output><input type="range" min="170" max="300" step="10" data-setting="size"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Personality</legend>
+        <label class="field">Flirty <output data-out="flirt"></output><input type="range" min="0" max="100" step="5" data-setting="flirt"></label>
+        <label class="field">Temper <output data-out="temper"></output><input type="range" min="0" max="100" step="5" data-setting="temper"></label>
+        <label class="field">How often she pops out on her own
+          <select data-setting="chatty">
+            <option value="0">Never</option>
+            <option value="1">Rarely</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Looking after you</legend>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="breaks.on"> Break every</label><input type="number" min="10" max="240" data-setting="breaks.every" aria-label="Break interval in minutes"><span>min</span></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="water.on"> Water every</label><input type="number" min="15" max="480" data-setting="water.every" aria-label="Water interval in minutes"><span>min</span></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="bedtime.on"> Bedtime</label><input type="time" data-setting="bedtime.time" aria-label="Bedtime"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Meals</legend>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="meals.breakfast.on"> Breakfast</label><input type="time" data-setting="meals.breakfast.time" aria-label="Breakfast time"></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="meals.lunch.on"> Lunch</label><input type="time" data-setting="meals.lunch.time" aria-label="Lunch time"></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="meals.snack.on"> Snack</label><input type="time" data-setting="meals.snack.time" aria-label="Snack time"></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="meals.dinner.on"> Dinner</label><input type="time" data-setting="meals.dinner.time" aria-label="Dinner time"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Behaviour</legend>
+        <label class="check"><input type="checkbox" data-setting="hotCorner"> Mouse in the bottom-left corner wakes her</label>
+        <label class="check"><input type="checkbox" data-setting="peek"> Leave her face peeking out while she hides</label>
+        <div class="line"><span>Hide again after</span><input type="number" min="5" max="600" data-setting="autoTuck" aria-label="Seconds before she hides"><span>sec</span></div>
+        <div class="line"><label class="check"><input type="checkbox" data-setting="quiet.on"> Quiet hours</label><input type="time" data-setting="quiet.from" aria-label="Quiet from"><span>to</span><input type="time" data-setting="quiet.to" aria-label="Quiet until"></div>
+        <label class="check"><input type="checkbox" data-setting="sound"> Sounds</label>
+        <label class="check"><input type="checkbox" data-setting="blips"> Little talking blips</label>
+        <label class="field">Volume <output data-out="volume"></output><input type="range" min="0" max="100" step="5" data-setting="volume"></label>
+        <label class="field">Shortcut to call her <input type="text" data-setting="hotkey" placeholder="Control+Alt+G"><small id="hotkey-status"></small></label>
+        <label class="check"><input type="checkbox" id="autostart"> Start with Windows</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your own lines</legend>
+        <label class="field">One per line. She’ll say these at random.
+          <textarea rows="4" data-setting="customLines" placeholder="You're the best thing that happened to me&#10;Don't forget I love you"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="row end">
+        <button class="btn ghost small" type="button" data-action="data">Open data folder</button>
+        <button class="btn ghost small danger" type="button" data-action="quit">Quit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="stickers.js"></script>
+<script src="lines.js"></script>
+<script src="brain.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

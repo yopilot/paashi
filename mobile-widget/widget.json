@@ -1,0 +1,18 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Pookie",
+  "prompt": "A cute girlfriend widget that reminds me of my tasks, lets me play with her and poke her, flirts with me, gets angry sometimes, and reminds me to take breaks and eat. Get me a mobile widget too.",
+  "look": {
+    "level": 4,
+    "manner": true,
+    "style": "Plump heart with bow",
+    "idea": "What she says now and what to do next",
+    "hero": "her short word over her line, with her heart face",
+    "archetype": "picture",
+    "palette": "pink heart #FF7AA2 with a lavender bow #9B7BE0 on a lavender ground #E9DFFB (dark #261D40); small and wide are the heart itself",
+    "type": "Default, label 15 SemiBold, hero Black up to 34, line and rows 15"
+  },
+  "hosts": [],
+  "connector": null,
+  "input": { "action": "add", "hint": "What should I remind you of?", "sample": "Call mom at 6pm", "share": false },
+  "updates": [{ "kind": "clock", "origin": "inferred", "every": 60 }]
+}

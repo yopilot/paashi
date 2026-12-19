@@ -1,0 +1,56 @@
+{
+  "level": 4,
+  "use": "personal",
+  "core": "her face showing her mood, the line she says now (flirty, sulky, or a nudge for a break, water, a meal or bedtime), the next reminder with its time, a list of reminders to tick, add a reminder, poke her",
+  "asked": "a cute girlfriend widget, cute, pokey, flirts and gets angry sometimes, make it awesome; now a mobile widget too",
+  "theme": null,
+  "manner": null,
+  "play": "character",
+  "build": "pet",
+  "ideas": [
+    {
+      "name": "Pookie says",
+      "body": "her round flat face at top start beside her speech line, reminder rows below",
+      "move": "symbol",
+      "holds": "face shows her mood, the line shows what she says, rows show reminders",
+      "own": false,
+      "ground": "#EDE5FB, #7A5CC0, #D6336C, #3A2724; dark #241B38, #B9A1E6, #FF8FB1",
+      "rows": "empty ring, reminder name, time on the end",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Love meter",
+      "body": "her face over a bar that fills with how much she loves you, then rows",
+      "move": "level",
+      "holds": "bar shows her love, face shows mood",
+      "own": false,
+      "ground": "#FCE4EC, #D6336C, #7A5CC0, #3A2724; dark #2E1A24, #FF8FB1",
+      "rows": "ring, name, time",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Mood keys",
+      "body": "her face with a grid of keys to poke, pat, hug and add",
+      "move": "keys",
+      "holds": "each key is an action, face shows the reply",
+      "own": false,
+      "ground": "#E8F0E0, #56733F, #D6336C, #2B3324; dark #1C2418, #A3BA86",
+      "rows": "keys only",
+      "fit": 2,
+      "calm": false
+    },
+    {
+      "name": "Her words",
+      "body": "her line in large type, next reminder in one box",
+      "move": "split",
+      "holds": "line is the hero, box is the next reminder",
+      "own": false,
+      "ground": "#F4EFFC, #7A5CC0, #3A2724; dark #1E1830, #B9A1E6",
+      "rows": "one box",
+      "fit": 3,
+      "calm": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cute-widget",
+  "productName": "Pookie",
+  "version": "1.0.0",
+  "description": "A cute desktop girlfriend widget that lives in the bottom-left corner: reminders, notes, breaks, meals, and lots of pokes.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@fontsource/mali": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+*.lnk
+/Stickers/
+
+# made by the widget checker while building, not needed to run
+mobile-widget/index.html
+mobile-widget/preview.json
+mobile-widget/start.js
+mobile-widget/*.svg
+mobile-widget/kept/
+mobile-widget/.new
+mobile-widget/.rounds.json
