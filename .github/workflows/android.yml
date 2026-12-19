@@ -39,7 +39,16 @@ jobs:
       - name: Build the APK
         working-directory: android
         shell: bash
-        run: gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+        run: |
+          # Downloads can be turned away for a while; try up to 3 times.
+          for i in 1 2 3; do
+            if gradle assembleRelease --no-daemon --stacktrace > ../build.log 2>&1; then cat ../build.log; exit 0; fi
+            if [ "$i" -lt 3 ] && grep -qE "Too Many Requests|Could not GET|Could not resolve|timed out" ../build.log; then
+              echo "Download trouble, trying again in 60 s"; sleep 60
+            else
+              cat ../build.log; exit 1
+            fi
+          done
 
       - name: Put the APK on the Releases page
         if: success()
