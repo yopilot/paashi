@@ -1,5 +1,13 @@
 node_modules/
 *.lnk
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.keystore
+*.jks
 /Stickers/
 
 # made by the widget checker while building, not needed to run

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_bg">#2A2140</color>
+    <color name="w_ink">#F4EEFF</color>
+    <color name="w_soft">#C6BAE4</color>
+    <color name="w_bubble">#3A2F58</color>
+    <color name="w_line">#4F4277</color>
+    <color name="w_key">#8C6FD6</color>
+    <color name="w_key_soft">#4A3B6E</color>
+</resources>

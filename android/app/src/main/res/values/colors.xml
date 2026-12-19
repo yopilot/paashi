@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App (always light) -->
+    <color name="paper">#FBF6FF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#3A2448</color>
+    <color name="soft">#7D6B8F</color>
+    <color name="lav">#E6DCFA</color>
+    <color name="lav_line">#D9CCF5</color>
+    <color name="lav_deep">#7A5CC0</color>
+    <color name="blush">#FFDCE8</color>
+    <color name="bubble">#FFF3F8</color>
+    <color name="rose">#C42E62</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Widget (follows light and dark mode) -->
+    <color name="w_bg">#F8F1FF</color>
+    <color name="w_ink">#3A2448</color>
+    <color name="w_soft">#6E5C80</color>
+    <color name="w_bubble">#FFFFFF</color>
+    <color name="w_line">#D9CCF5</color>
+    <color name="w_key">#7A5CC0</color>
+    <color name="w_key_soft">#FFDCE8</color>
+</resources>
